@@ -1,0 +1,17 @@
+<discovery kind="interrogatories" documentType="outgoing">
+  <paragraph role="draft" bold="true">DRAFT FOR COUNSEL REVIEW</paragraph>
+  <paragraph role="jurisdiction" bold="false">VIRGINIA</paragraph>
+  <paragraph role="court" bold="false">IN THE CIRCUIT COURT OF EXAMPLE COUNTY</paragraph>
+  <paragraph role="plaintiff" bold="false">Avery Example, Plaintiff</paragraph>
+  <paragraph role="case" bold="false">v.                                          Case No. EX-100</paragraph>
+  <paragraph role="defendant" bold="false">Brook Example, Defendant</paragraph>
+  <paragraph role="title" bold="true">Interrogatories</paragraph>
+  <paragraph role="parties" bold="false">Avery Example to Brook Example · Inventory records</paragraph>
+  <paragraph role="requestLabel" bold="true" number="1">Interrogatory No. 1</paragraph>
+  <paragraph role="request" bold="false" number="1">Identify the person who counted the inventory.</paragraph>
+  <paragraph role="requestLabel" bold="true" number="2">Interrogatory No. 2</paragraph>
+  <paragraph role="request" bold="false" number="2">Second example request about supplies &amp; shipping.</paragraph>
+  <paragraph role="signature" bold="false">Counsel signature and contact details: __________________________________</paragraph>
+  <paragraph role="certificate" bold="false">Certificate of service</paragraph>
+  <paragraph role="certificate" bold="false">Service date, authorized method, recipient and address: __________________________________</paragraph>
+</discovery>

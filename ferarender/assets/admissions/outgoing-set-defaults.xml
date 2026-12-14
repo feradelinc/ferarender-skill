@@ -1,0 +1,45 @@
+<discovery kind="admissions" documentType="outgoing" shortCaption="Morgan v. Ellis">
+  <paragraph role="draft" bold="true">DRAFT FOR COUNSEL REVIEW</paragraph>
+  <paragraph role="jurisdiction" bold="false">VIRGINIA</paragraph>
+  <paragraph role="court" bold="false">IN THE CIRCUIT COURT OF EXAMPLE COUNTY</paragraph>
+  <paragraph role="plaintiff" bold="false">Avery Morgan, Plaintiff</paragraph>
+  <paragraph role="case" bold="false">v.                                          Case No. CL-2026-0142</paragraph>
+  <paragraph role="defendant" bold="false">Blair Ellis, Defendant</paragraph>
+  <paragraph role="title" bold="true">Defendant’s First Requests for Admission to Plaintiff</paragraph>
+  <paragraph role="parties" bold="false">Defendant Blair Ellis asks Plaintiff Avery Morgan to respond to the following sample requests.</paragraph>
+  <paragraph role="parties" bold="true">DEFINITIONS</paragraph>
+  <paragraph role="parties" bold="false">A.  Inventory means the sample list of supplies.</paragraph>
+  <paragraph role="parties" bold="false">B.  Records means the example shipping records.</paragraph>
+  <paragraph role="parties" bold="true">INSTRUCTIONS</paragraph>
+  <paragraph role="parties" bold="false">1.  Keep the supplied request numbers.</paragraph>
+  <paragraph role="parties" bold="false">2.  Address each sample item separately.</paragraph>
+  <paragraph role="parties" bold="false">3.  Use the dates in the inventory.</paragraph>
+  <paragraph role="parties" bold="false">4.  Identify each item by its label.</paragraph>
+  <paragraph role="parties" bold="true">REQUESTS FOR ADMISSION</paragraph>
+  <paragraph role="requestLabel" bold="true" number="1">Request for Admission No. 1</paragraph>
+  <paragraph role="request" bold="false" number="1">Admit that you received the inventory on April 4.</paragraph>
+  <paragraph role="requestLabel" bold="true" number="2">Request for Admission No. 2</paragraph>
+  <paragraph role="request" bold="false" number="2">Admit that the inventory included the shipping records.</paragraph>
+  <paragraph role="signature" bold="false">Respectfully submitted,</paragraph>
+  <paragraph role="signature" bold="true">BLAIR ELLIS</paragraph>
+  <paragraph role="signature" bold="false">By Counsel</paragraph>
+  <paragraph role="signature" bold="false">__________________________________
+Taylor Chen, Esq. (VSB No. 00022)
+Chen &amp; Brooks, PLLC
+800 Sample Plaza, Suite 210
+Reston, VA 20190
+(703) 555-0128
+t.chen@example.com
+Counsel for Defendant</paragraph>
+  <paragraph role="certificate" bold="true">CERTIFICATE OF SERVICE</paragraph>
+  <paragraph role="certificate" bold="false">Sample delivery on November 16, 2026 by first-class mail to the following recipient.</paragraph>
+  <paragraph role="certificate" bold="false">Jordan Reed, Esq. (VSB No. 00011)
+Reed Law Group
+120 Example Street
+Fairfax, VA 22030
+(703) 555-0144
+j.reed@example.com
+Counsel for Plaintiff</paragraph>
+  <paragraph role="signature" bold="false">__________________________________
+Taylor Chen, Esq.</paragraph>
+</discovery>

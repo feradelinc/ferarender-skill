@@ -1,0 +1,27 @@
+<discovery kind="interrogatories" documentType="response">
+  <paragraph role="draft" bold="true">DRAFT FOR COUNSEL REVIEW</paragraph>
+  <paragraph role="jurisdiction" bold="false">VIRGINIA</paragraph>
+  <paragraph role="court" bold="false">IN THE CIRCUIT COURT OF EXAMPLE COUNTY</paragraph>
+  <paragraph role="plaintiff" bold="false">Avery Example, Plaintiff</paragraph>
+  <paragraph role="case" bold="false">v.                                          Case No. EX-100</paragraph>
+  <paragraph role="defendant" bold="false">Brook Example, Defendant</paragraph>
+  <paragraph role="title" bold="true">Answers and Objections to Interrogatories</paragraph>
+  <paragraph role="parties" bold="false">Brook Example · Inventory records</paragraph>
+  <paragraph role="requestLabel" bold="true" number="2(a)">Interrogatory No. 2(a)</paragraph>
+  <paragraph role="request" bold="false" number="2(a)">Identify the person who counted the inventory.</paragraph>
+  <paragraph role="answerLabel" bold="true" number="2(a)">Answer:</paragraph>
+  <paragraph role="response" bold="false" number="2(a)">Avery Example counted it.</paragraph>
+  <paragraph role="requestLabel" bold="true" number="3">Interrogatory No. 3</paragraph>
+  <paragraph role="request" bold="false" number="3">Second example request about supplies &amp; shipping.</paragraph>
+  <paragraph role="answerLabel" bold="true" number="3">Answer:</paragraph>
+  <paragraph role="response" bold="false" number="3">See the attached list.
+The list covers April.</paragraph>
+  <paragraph role="objection" bold="false" number="3">Specific objection: Limited to April.</paragraph>
+  <paragraph role="signature" bold="false">Answering party signature under oath: __________________________________</paragraph>
+  <paragraph role="verification" bold="false">Verification before authorized officer</paragraph>
+  <paragraph role="verification" bold="false">Sworn on __________________ before __________________. Officer signature __________________.</paragraph>
+  <paragraph role="signature" bold="false">Counsel signature and contact details: __________________________________</paragraph>
+  <paragraph role="certificate" bold="false">Certificate of service</paragraph>
+  <paragraph role="certificate" bold="false">Service date, authorized method, recipient and address: __________________________________</paragraph>
+  <paragraph role="signature" bold="false">Signature: __________________________________</paragraph>
+</discovery>

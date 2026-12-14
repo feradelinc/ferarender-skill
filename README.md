@@ -1,0 +1,23 @@
+# FeraRender skill
+
+Create editable XML and XSLT templates from a description and a sample dataset. You can author templates without a Feradel account. Rendering a Word document with FeraRender requires access to an authorized online service.
+
+## Get started
+
+1. Download [the skill ZIP](https://github.com/feradelinc/ferarender-skill/releases/latest/download/ferarender.zip) and extract it. Add the `ferarender` folder to the skills directory of your agent, or install the [skill folder](ferarender) directly from GitHub. For Codex, the personal skills directory is `~/.agents/skills/`.
+2. Open a new session and try the example below.
+3. Review the field mapping. For a hosted preview, use your authorized FeraRender connection or a compatible version of FeraDiscovery under **Settings → Rendering**. Keep credentials in the host application.
+
+> Use $ferarender to make a Word template with the fictional outgoing admissions data. Put the case number on the right, keep the request numbers as supplied and show the short caption and page number in the footer. Tell me which fields are missing.
+
+## Example files
+
+| File | Use |
+| --- | --- |
+| [FULL Word template](ferarender/assets/full/admissions.xml) | Outgoing requests for admission, with a caption table, inline XSLT, repeating requests and a running footer. Use where the destination accepts FULL XML. |
+| [Sample input](ferarender/assets/admissions/outgoing-set-defaults.xml) | Fictional data for the Word template. This file supplies the values. |
+| [Paragraph stylesheet](ferarender/assets/admissions.xsl) | Style the ordered paragraph rows in Discovery versions that accept XSLT. |
+
+See [the data guide](ferarender/references/discovery.md) and [Word package examples](ferarender/references/word-package.md). The samples demonstrate formatting and use fictional content. Replace them with reviewed wording for your own documents.
+
+The download contains instructions, agent metadata, reference material and template examples. Feradel hosts the API, compiler and rendering engine. The download grants no service access. Keep confidential documents, case details and credentials out of public issues and contributions.

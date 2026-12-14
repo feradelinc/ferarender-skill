@@ -1,0 +1,16 @@
+<discovery kind="admissions" documentType="follow-up">
+  <paragraph role="draft" bold="true">DRAFT FOR COUNSEL REVIEW</paragraph>
+  <paragraph role="jurisdiction" bold="false">VIRGINIA</paragraph>
+  <paragraph role="court" bold="false">IN THE CIRCUIT COURT OF EXAMPLE COUNTY</paragraph>
+  <paragraph role="plaintiff" bold="false">Avery Example, Plaintiff</paragraph>
+  <paragraph role="case" bold="false">v.                                          Case No. EX-100</paragraph>
+  <paragraph role="defendant" bold="false">Brook Example, Defendant</paragraph>
+  <paragraph role="title" bold="true">Supplemental discovery correspondence</paragraph>
+  <paragraph role="parties" bold="false">Avery Example to Brook Example · Inventory records</paragraph>
+  <paragraph role="source" bold="false">Source response version 2 received on 2026-05-10</paragraph>
+  <paragraph role="source" bold="false">Requests served on 2026-04-20</paragraph>
+  <paragraph role="notes" bold="false">Please confirm receipt of the updated inventory.</paragraph>
+  <paragraph role="signature" bold="false">Counsel signature and contact details: __________________________________</paragraph>
+  <paragraph role="certificate" bold="false">Certificate of service</paragraph>
+  <paragraph role="certificate" bold="false">Service date, authorized method, recipient and address: __________________________________</paragraph>
+</discovery>

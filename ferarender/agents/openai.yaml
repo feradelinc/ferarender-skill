@@ -1,0 +1,4 @@
+interface:
+  display_name: "FeraRender"
+  short_description: "Create Word templates from XML for hosted rendering"
+  default_prompt: "Use $ferarender to map my report data and create a template for online rendering."

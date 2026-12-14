@@ -1,0 +1,19 @@
+<discovery kind="subpoena" documentType="outgoing">
+  <paragraph role="draft" bold="true">DRAFT FOR COUNSEL REVIEW</paragraph>
+  <paragraph role="jurisdiction" bold="false">VIRGINIA</paragraph>
+  <paragraph role="court" bold="false">IN THE GENERAL DISTRICT COURT OF EXAMPLE COUNTY</paragraph>
+  <paragraph role="plaintiff" bold="false">Avery Example, Plaintiff</paragraph>
+  <paragraph role="case" bold="false">v.                                          Case No. EX-100</paragraph>
+  <paragraph role="defendant" bold="false">Brook Example, Defendant</paragraph>
+  <paragraph role="authority" bold="false">Recorded authority: Example record 42</paragraph>
+  <paragraph role="title" bold="true">Subpoena duces tecum preparation worksheet</paragraph>
+  <paragraph role="parties" bold="false">Avery Example to Brook Example · Inventory records</paragraph>
+  <paragraph role="worksheet" bold="false">Preparation worksheet. Transfer the reviewed content to the applicable approved district court form for issuance.</paragraph>
+  <paragraph role="requestLabel" bold="true" number="1">Item to produce No. 1</paragraph>
+  <paragraph role="request" bold="false" number="1">Inventory log for April.</paragraph>
+  <paragraph role="requestLabel" bold="true" number="2">Item to produce No. 2</paragraph>
+  <paragraph role="request" bold="false" number="2">Signed count sheets.</paragraph>
+  <paragraph role="signature" bold="false">Counsel signature and contact details: __________________________________</paragraph>
+  <paragraph role="certificate" bold="false">Certificate of service</paragraph>
+  <paragraph role="certificate" bold="false">Service date, authorized method, recipient and address: __________________________________</paragraph>
+</discovery>
