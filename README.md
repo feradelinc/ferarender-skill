@@ -14,8 +14,9 @@ Create editable XML and XSLT templates from a description and a sample dataset. 
 
 | File | Use |
 | --- | --- |
-| [FULL Word template](ferarender/assets/full/admissions.xml) | Outgoing requests for admission, with a caption table, inline XSLT, repeating requests and a running footer. Use where the destination accepts FULL XML. |
-| [Sample input](ferarender/assets/admissions/outgoing-set-defaults.xml) | Fictional data for the Word template. This file supplies the values. |
+| [FULL RFA template](ferarender/assets/full/admissions.xml) | Outgoing requests for admission, with a caption table, inline XSLT, repeating requests and a running footer. Use where the destination accepts FULL XML. |
+| [FULL RPD template](ferarender/assets/full/production.xml) | Outgoing requests for production with numbered definitions and a blank **Response:** after each request. Try the [fictional inventory data](ferarender/assets/production/outgoing.xml) and review the [RPD rules](ferarender/references/discovery.md#outgoing-rpd-definitions-and-prompts). |
+| [RFA sample input](ferarender/assets/admissions/outgoing-set-defaults.xml) | Fictional data for the Word template. This file supplies the values. |
 | [Paragraph stylesheet](ferarender/assets/admissions.xsl) | Style the ordered paragraph rows in Discovery versions that accept XSLT. |
 
 See [the data guide](ferarender/references/discovery.md) and [Word package examples](ferarender/references/word-package.md). The samples demonstrate formatting and use fictional content. Replace them with reviewed wording for your own documents.

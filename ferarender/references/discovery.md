@@ -5,7 +5,7 @@ Read `assets/KIND.xsl` and `assets/KIND/DOCUMENT.xml`. Match the kind exactly.
 | Report | KIND | DOCUMENT | Distinct content |
 |---|---|---|---|
 | Interrogatories | interrogatories | outgoing, response, follow-up | Answer, oath and verification in applicable Virginia responses |
-| Requests for production | production | outgoing, response, follow-up | Response and withholding when an objection is present |
+| Requests for production | production | outgoing, response, follow-up | Optional definitions and blank prompts in outgoing FULL layouts. Preserve actual responses, objections and withholding in response documents. |
 | Requests for admission | admissions | outgoing, response, follow-up | Answer and profile-specific signature |
 | Subpoena preparation worksheet | subpoena | outgoing, follow-up | District worksheet with recorded authority, no incoming response |
 
@@ -28,11 +28,27 @@ Attorney, firm, bar number, address, phone and email appear as text in the signa
 
 ## FULL XML uploads
 
-Use this option when Settings → Rendering explicitly accepts FULL XML. Start with [the outgoing RFA template](../assets/full/admissions.xml) and keep its package structure, namespaces, XSLT guard, selectors and matching internal relationships. Upload the file rooted at `root`. A file rooted at `discovery` is sample input only.
+Use this option when Settings → Rendering explicitly accepts FULL XML. Choose the [outgoing RFA](../assets/full/admissions.xml) or [outgoing RPD](../assets/full/production.xml) starter and keep its package structure, namespaces, XSLT guard, selectors and matching internal relationships. Upload the file rooted at `root`. A file rooted at `discovery` is sample input only.
 
 Discovery supports a restricted set of inline XSLT for Word. Use the example's role filters, value selectors, line splitting, conditional formatting and loops. Keep every reviewed paragraph and its text in order. The case caption may split into the example's table. Prefer fixed Word styles, page fields, widths, spacing and font names. Keep the file within 64 KiB. Avoid custom XPath, external links, includes, macros, additional parts and dynamic attribute expressions. See [Word package authoring](word-package.md).
 
-The example applies only to outgoing admissions. Choose a compatible layout for responses or follow-ups. If FULL upload is unavailable, use a paragraph stylesheet for that version or deliver the FULL package separately for a compatible service.
+Both FULL starters are outgoing only. Choose a compatible layout for responses or follow-ups. If FULL upload is unavailable, use a paragraph stylesheet for that version or deliver the FULL package separately for a compatible service.
+
+## Outgoing RPD definitions and prompts
+
+Use [production.xml](../assets/full/production.xml) with the [outgoing RPD fixture](../assets/production/outgoing.xml). The document guard must match `discovery[@kind='production' and @documentType='outgoing']`. Upload the FULL file under **Settings → Rendering → RPDs**. The paragraph stylesheet does not support this insertion.
+
+1. Preserve every supplied opening paragraph. Immediately after the last `parties` row, emit the following literal paragraphs once as direct children of `w:body`, outside all loops and conditions.
+   ```xml
+   <w:p><w:r><w:t>Definitions</w:t></w:r></w:p>
+   <w:p><w:r><w:t>1.</w:t><w:tab/><w:t>“Inventory” means the list of supplies held at the example warehouse.</w:t></w:r></w:p>
+   <w:p><w:r><w:t>Requests</w:t></w:r></w:p>
+   ```
+   Keep both headings exactly as shown. Use one or more consecutive definitions starting at 1. Each entry needs a decimal number, period, one Word tab and nonempty fixed text. Keep each in one paragraph without extra tabs, manual breaks, fields or XSLT. Use reviewed terms. Flag missing dates or names and use blanks when requested.
+2. Follow `Requests` with the [request loop](word-package.md#loop-over-the-requests). Each iteration emits the original label, the complete request with its line breaks, then exactly one separate paragraph containing only `Response:`. Keep this prompt outside the inner line loop. Leave writing space with paragraph spacing. Never add an answer, underscores or extra blank paragraphs to the prompt.
+3. Preserve the remaining signature, certificate and internal rows in order. For a plain outgoing RPD, omit the entire block from `Definitions` through `Requests` and omit the prompts. For responses and follow-ups, use the matching data and layout.
+
+If Discovery reports “Keep every reviewed paragraph, request label and line break in order”, check the guard, block placement, numbering and prompt count as well as the supplied rows. For zero requests, keep the block and emit no prompts. The bundled two-request fixture should yield two prompts. If the unchanged starter fails, check whether that release supports outgoing RPD definitions before changing reviewed text.
 
 ## Paragraph stylesheet uploads
 

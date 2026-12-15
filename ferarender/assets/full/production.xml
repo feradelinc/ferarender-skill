@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root version="1">
+  <file name="[Content_Types].xml" transform="false">
+    <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+      <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+      <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+    </Types>
+  </file>
+  <file name=".rels" transform="false" folder="_rels">
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+    </Relationships>
+  </file>
+  <file name="document.xml.rels" transform="false" folder="word/_rels">
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
+      <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+    </Relationships>
+  </file>
+  <file name="styles.xml" transform="false" folder="word">
+    <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+
+      <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+        <w:name w:val="Normal"/>
+        <w:pPr><w:spacing w:after="0" w:line="280" w:lineRule="auto"/></w:pPr>
+        <w:rPr>
+          <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+          <w:sz w:val="24"/>
+        </w:rPr>
+      </w:style>
+    </w:styles>
+  </file>
+  <file folder="word" name="document.xml" transform="true">
+    <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+      <xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>
+      <xsl:template match="/">
+        <xsl:if test="not(discovery[@kind='production' and @documentType='outgoing'])">
+          <xsl:message terminate="yes">Expected outgoing requests for production.</xsl:message>
+        </xsl:if>
+        <w:document><w:body>
+          <xsl:for-each select="discovery/paragraph[@role=('draft','jurisdiction','court')]">
+            <w:p>
+              <w:pPr><w:keepNext/><w:spacing w:after="60"/>
+                <xsl:if test="not(@role='jurisdiction')"><w:jc w:val="center"/></xsl:if>
+              </w:pPr>
+              <w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve"><xsl:value-of select="."/></w:t></w:r>
+            </w:p>
+          </xsl:for-each>
+          <w:tbl>
+            <w:tblPr><w:tblW w:w="9360" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr>
+            <w:tblGrid><w:gridCol w:w="6200"/><w:gridCol w:w="3160"/></w:tblGrid>
+            <w:tr>
+              <w:trPr><w:cantSplit/></w:trPr>
+              <w:tc>
+                <w:tcPr><w:tcW w:w="6200" w:type="dxa"/></w:tcPr>
+                <w:p><w:r><w:rPr><w:b/></w:rPr><w:t><xsl:value-of select="discovery/paragraph[@role='plaintiff'][1]"/></w:t></w:r></w:p>
+                <w:p><w:r><w:t>v.</w:t></w:r></w:p>
+                <w:p><w:r><w:rPr><w:b/></w:rPr><w:t><xsl:value-of select="discovery/paragraph[@role='defendant'][1]"/></w:t></w:r></w:p>
+              </w:tc>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="3160" w:type="dxa"/>
+                  <w:tcBorders><w:left w:val="single" w:sz="8" w:color="000000"/></w:tcBorders>
+                  <w:vAlign w:val="center"/>
+                </w:tcPr>
+                <w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/></w:rPr>
+                  <w:t><xsl:value-of select="replace(discovery/paragraph[@role='case'][1], '^v\.\s+', '')"/></w:t>
+                </w:r></w:p>
+              </w:tc>
+            </w:tr>
+          </w:tbl>
+          <xsl:for-each select="discovery/paragraph[@role=('authority','title','parties')]">
+            <w:p>
+              <w:pPr>
+                <xsl:if test="@bold='true'"><w:keepNext/></xsl:if>
+                <w:keepLines/>
+                <xsl:choose>
+                  <xsl:when test="@role='title'"><w:spacing w:before="200" w:after="120"/><w:jc w:val="center"/></xsl:when>
+                  <xsl:when test="@bold='true'"><w:spacing w:after="40"/><w:jc w:val="center"/></xsl:when>
+                  <xsl:otherwise><w:spacing w:line="480" w:lineRule="auto" w:after="40"/></xsl:otherwise>
+                </xsl:choose>
+              </w:pPr>
+              <w:r>
+                <w:rPr>
+                  <xsl:if test="@bold='true'"><w:b/></xsl:if>
+                  <xsl:if test="@role='title'"><w:u w:val="single"/></xsl:if>
+                </w:rPr>
+                <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+              </w:r>
+            </w:p>
+          </xsl:for-each>
+          <!-- Replace these fictional terms with reviewed wording. Keep this block outside the request loop. -->
+          <w:p>
+            <w:pPr><w:keepNext/><w:spacing w:before="200" w:after="120"/><w:jc w:val="center"/></w:pPr>
+            <w:r><w:rPr><w:b/><w:u w:val="single"/></w:rPr><w:t>Definitions</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:pPr><w:spacing w:after="120"/><w:ind w:left="720" w:hanging="720"/></w:pPr>
+            <w:r><w:t>1.</w:t><w:tab/><w:t>“Inventory” means the list of supplies held at the example warehouse.</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:pPr><w:spacing w:after="120"/><w:ind w:left="720" w:hanging="720"/></w:pPr>
+            <w:r><w:t>2.</w:t><w:tab/><w:t>“Shipping record” means a record of a shipment to or from the example warehouse.</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:pPr><w:keepNext/><w:spacing w:before="200" w:after="120"/><w:jc w:val="center"/></w:pPr>
+            <w:r><w:rPr><w:b/><w:u w:val="single"/></w:rPr><w:t>Requests</w:t></w:r>
+          </w:p>
+          <!-- One iteration for each reviewed item, with its own original label and subpart. -->
+          <xsl:for-each select="discovery/paragraph[@role='request']">
+            <w:p>
+              <w:pPr><w:keepNext/><w:spacing w:after="0"/></w:pPr>
+              <w:r><w:rPr><w:b/></w:rPr>
+                <w:t xml:space="preserve"><xsl:value-of select="preceding-sibling::paragraph[1][@role='requestLabel']"/></w:t>
+              </w:r>
+            </w:p>
+            <w:p>
+              <w:pPr><w:keepNext/><w:widowControl/><w:spacing w:after="80"/></w:pPr>
+              <w:r>
+                <xsl:for-each select="tokenize(string(.), '&#10;')">
+                  <xsl:if test="position() gt 1"><w:br/></xsl:if>
+                  <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+                </xsl:for-each>
+              </w:r>
+            </w:p>
+            <w:p>
+              <w:pPr><w:spacing w:after="360"/></w:pPr>
+              <w:r><w:rPr><w:b/></w:rPr><w:t>Response:</w:t></w:r>
+            </w:p>
+          </xsl:for-each>
+          <xsl:for-each select="discovery/paragraph[@role=('signature','certificate','internal')]">
+            <w:p>
+              <w:pPr>
+                <w:keepLines/>
+                <xsl:if test="position()=1"><w:pageBreakBefore/></xsl:if>
+                <xsl:choose>
+                  <xsl:when test="starts-with(.,'___')"><w:spacing w:before="660" w:after="120"/></xsl:when>
+                  <xsl:when test="@role='certificate'"><w:spacing w:before="180" w:after="140"/></xsl:when>
+                  <xsl:otherwise><w:spacing w:after="130"/></xsl:otherwise>
+                </xsl:choose>
+                <xsl:if test="@role='certificate' and @bold='true'"><w:jc w:val="center"/></xsl:if>
+              </w:pPr>
+              <w:r>
+                <w:rPr><xsl:if test="@bold='true'"><w:b/></xsl:if></w:rPr>
+                <xsl:for-each select="tokenize(string(.), '&#10;')">
+                  <xsl:if test="position() gt 1"><w:br/></xsl:if>
+                  <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+                </xsl:for-each>
+              </w:r>
+            </w:p>
+          </xsl:for-each>
+          <w:sectPr>
+            <w:footerReference w:type="default" r:id="rId8"/>
+            <w:pgSz w:w="12240" w:h="15840"/>
+            <w:pgMar w:top="1120" w:right="1440" w:bottom="1120" w:left="1440" w:header="540" w:footer="540"/>
+          </w:sectPr>
+        </w:body></w:document>
+      </xsl:template>
+    </xsl:stylesheet>
+  </file>
+  <file folder="word" name="footer1.xml" transform="true">
+    <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+      <xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>
+      <xsl:template match="/">
+        <w:ftr><w:p>
+          <w:pPr><w:jc w:val="center"/></w:pPr>
+          <w:r>
+            <xsl:choose>
+              <xsl:when test="discovery/@shortCaption">
+                <w:t><xsl:value-of select="discovery/@shortCaption"/></w:t>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:for-each select="discovery/paragraph[@role=('plaintiff','defendant')]">
+                  <xsl:if test="position() gt 1"><w:t xml:space="preserve"> v. </w:t></xsl:if>
+                  <w:t><xsl:value-of select="tokenize(replace(., ', [^,]+$', ''), '\s+')[last()]"/></w:t>
+                </xsl:for-each>
+              </xsl:otherwise>
+            </xsl:choose>
+            <w:t xml:space="preserve">   |   Page </w:t>
+          </w:r>
+          <w:fldSimple w:instr="PAGE"><w:r><w:t>1</w:t></w:r></w:fldSimple>
+        </w:p></w:ftr>
+      </xsl:template>
+    </xsl:stylesheet>
+  </file>
+</root>

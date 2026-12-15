@@ -1,6 +1,6 @@
 # Inline XSLT in a FeraRender Word package
 
-Use [the FULL / DOC template](../assets/full/admissions.xml) with the [populated outgoing example](../assets/admissions/outgoing-set-defaults.xml) or [original fixture](../assets/admissions/outgoing.xml). The template and data are separate XML documents. The example expects outgoing admissions. Adapt its guard, selectors and wording for other report types.
+Use [the FULL / DOC template](../assets/full/admissions.xml) with the [populated outgoing example](../assets/admissions/outgoing-set-defaults.xml) or [original fixture](../assets/admissions/outgoing.xml). The template and data are separate XML documents. For outgoing requests for production with definitions, use the [RPD template](../assets/full/production.xml) with [RPD input](../assets/production/outgoing.xml). Adapt its guard, selectors and wording for other report types.
 
 ## Bind values where Word displays them
 
@@ -27,7 +27,7 @@ In a footer template matching `/`, evaluate paths from the document root. Variab
 
 ## Loop over the requests
 
-For outgoing admissions, insert this block inside `w:body` when the template matches `/`. The label is the immediately preceding paragraph. Each request may contain several lines. Retain the original label, including any subpart such as `2(a)`. Exclude both roles from other loops. Keep the opening before the loop and signatures and service after it.
+For outgoing admissions or plain outgoing RPDs, insert this block inside `w:body` when the template matches `/`. The label is the immediately preceding paragraph. Each request may contain several lines. Retain the original label, including any subpart such as `2(a)`. Exclude both roles from other loops. Keep the opening before the loop and signatures and service after it.
 
 ```xml
 <xsl:for-each select="discovery/paragraph[@role='request']">
@@ -41,6 +41,14 @@ For outgoing admissions, insert this block inside `w:body` when the template mat
     </xsl:for-each>
   </w:r></w:p>
 </xsl:for-each>
+```
+
+For [outgoing RPDs with definitions](discovery.md#outgoing-rpd-definitions-and-prompts), keep the numbered definitions and both headings before the outer loop. Insert this paragraph immediately after the request paragraph, just before the **outer** `</xsl:for-each>`. It runs once per request, even for a multiline item.
+
+```xml
+<w:p><w:pPr><w:spacing w:after="360"/></w:pPr>
+  <w:r><w:rPr><w:b/></w:rPr><w:t>Response:</w:t></w:r>
+</w:p>
 ```
 
 Check zero, one and many requests. Expect exactly one label and one item per pair, in input order. Report missing or mismatched pairs. For data with answers or objections interleaved, preserve the entire sequence with the matching starter.
