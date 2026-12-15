@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root version="1">
+  <!-- Virginia certificate for Discovery Set certificates. Upload this file, not the sample dataset. -->
+  <file name="[Content_Types].xml" transform="false">
+    <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+      <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+      <Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+      <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+    </Types>
+  </file>
+  <file name=".rels" transform="false" folder="_rels">
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+    </Relationships>
+  </file>
+  <file name="document.xml.rels" transform="false" folder="word/_rels">
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
+      <Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
+      <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+    </Relationships>
+  </file>
+  <file name="styles.xml" transform="false" folder="word">
+    <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+
+      <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+        <w:name w:val="Normal"/>
+        <w:pPr><w:spacing w:after="0" w:line="259" w:lineRule="auto"/></w:pPr>
+        <w:rPr>
+          <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+          <w:sz w:val="24"/>
+        </w:rPr>
+      </w:style>
+    </w:styles>
+  </file>
+  <file folder="word" name="header1.xml" transform="false">
+    <w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+      <w:p><w:pPr><w:spacing w:after="0"/></w:pPr>
+        <w:r><w:rPr><w:b/></w:rPr><w:t>V I R G I N I A:</w:t></w:r>
+      </w:p>
+    </w:hdr>
+  </file>
+  <file folder="word" name="document.xml" transform="true">
+    <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+      <xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>
+      <xsl:template match="/">
+        <xsl:if test="not(discovery[@kind='certificate' and @documentType='certificate'])">
+          <xsl:message terminate="yes">Expected a Discovery Set certificate dataset.</xsl:message>
+        </xsl:if>
+        <w:document><w:body>
+          <xsl:for-each select="discovery/paragraph[@role='court']">
+            <w:p>
+              <w:pPr><w:keepNext/><w:spacing w:after="140"/><w:jc w:val="center"/></w:pPr>
+              <w:r><w:rPr><w:b/><w:caps/></w:rPr>
+                <xsl:for-each select="tokenize(string(.), '&#10;')">
+                  <xsl:if test="position() gt 1"><w:br/></xsl:if>
+                  <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+                </xsl:for-each>
+              </w:r>
+            </w:p>
+          </xsl:for-each>
+          <!-- The certificate's plaintiff row supplies both party names, party types and the intervening v. -->
+          <w:tbl>
+            <w:tblPr><w:tblW w:w="9360" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr>
+            <w:tblGrid><w:gridCol w:w="4980"/><w:gridCol w:w="4380"/></w:tblGrid>
+            <w:tr><w:trPr><w:cantSplit/></w:trPr>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="4980" w:type="dxa"/>
+                  <w:tcBorders><w:bottom w:val="single" w:sz="4" w:color="000000"/></w:tcBorders>
+                  <w:vAlign w:val="center"/>
+                </w:tcPr>
+                <xsl:for-each select="discovery/paragraph[@role='plaintiff']">
+                  <w:p><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="160" w:after="160" w:line="290" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>
+                    <w:r><w:rPr><w:b/></w:rPr>
+                      <xsl:for-each select="tokenize(string(.), '&#10;')">
+                        <xsl:if test="position() gt 1"><w:br/></xsl:if>
+                        <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+                      </xsl:for-each>
+                    </w:r>
+                  </w:p>
+                </xsl:for-each>
+              </w:tc>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="4380" w:type="dxa"/>
+                  <w:tcBorders><w:left w:val="single" w:sz="4" w:color="000000"/></w:tcBorders>
+                  <w:vAlign w:val="center"/>
+                </w:tcPr>
+                <xsl:for-each select="discovery/paragraph[@role='case']">
+                  <w:p><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="160" w:after="160" w:line="290" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>
+                    <w:r><w:rPr><w:b/></w:rPr>
+                      <xsl:for-each select="tokenize(string(.), '&#10;')">
+                        <xsl:if test="position() gt 1"><w:br/></xsl:if>
+                        <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+                      </xsl:for-each>
+                    </w:r>
+                  </w:p>
+                </xsl:for-each>
+              </w:tc>
+            </w:tr>
+          </w:tbl>
+          <!-- Each request is one numbered served document. Retain all service and signature rows in order. -->
+          <xsl:for-each select="discovery/paragraph[@role=('title','parties','certificate','request','signature')]">
+            <w:p>
+              <w:pPr>
+                <xsl:choose>
+                  <xsl:when test="@role='title'">
+                    <w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="130"/><w:jc w:val="center"/>
+                  </xsl:when>
+                  <xsl:when test="@role='parties'">
+                    <w:keepNext/><w:keepLines/><w:spacing w:after="160"/><w:jc w:val="center"/>
+                  </xsl:when>
+                  <xsl:when test="@role='request'">
+                    <w:keepLines/><w:spacing w:after="80" w:line="270" w:lineRule="auto"/>
+                    <w:ind w:left="720" w:hanging="320"/>
+                  </xsl:when>
+                  <xsl:when test="@role='signature' and @bold='true'">
+                    <w:keepNext/><w:keepLines/><w:spacing w:before="250" w:after="0"/>
+                  </xsl:when>
+                  <xsl:when test="@role='certificate' and @bold='true'">
+                    <w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="55"/><w:ind w:left="720"/>
+                  </xsl:when>
+                  <xsl:when test="starts-with(.,'Signature:')">
+                    <w:keepNext/><w:keepLines/><w:spacing w:before="875" w:after="45"/>
+                  </xsl:when>
+                  <xsl:when test="@role='signature'">
+                    <w:keepLines/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+                  </xsl:when>
+                  <xsl:when test="starts-with(.,'Recipients:')">
+                    <w:keepLines/><w:spacing w:before="40" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="720"/>
+                  </xsl:when>
+                  <xsl:when test="starts-with(.,'Service date:') or starts-with(.,'Service method:')">
+                    <w:keepNext/><w:keepLines/><w:spacing w:before="45" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="720"/>
+                  </xsl:when>
+                  <xsl:when test="starts-with(.,'I certify')">
+                    <w:keepNext/><w:keepLines/><w:spacing w:after="110" w:line="280" w:lineRule="auto"/>
+                  </xsl:when>
+                  <xsl:otherwise>
+                    <w:keepLines/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="720"/>
+                  </xsl:otherwise>
+                </xsl:choose>
+              </w:pPr>
+              <w:r>
+                <w:rPr>
+                  <xsl:if test="@bold='true'"><w:b/></xsl:if>
+                  <xsl:if test="@role='parties'"><w:i/></xsl:if>
+                  <xsl:if test="@role='title'"><w:caps/><w:u w:val="single"/></xsl:if>
+                </w:rPr>
+                <xsl:for-each select="tokenize(string(.), '&#10;')">
+                  <xsl:if test="position() gt 1"><w:br/></xsl:if>
+                  <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+                </xsl:for-each>
+              </w:r>
+            </w:p>
+          </xsl:for-each>
+          <w:sectPr>
+            <w:headerReference w:type="default" r:id="rId5"/>
+            <w:footerReference w:type="default" r:id="rId6"/>
+            <w:pgSz w:w="12240" w:h="15840"/>
+            <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="540" w:gutter="0"/>
+            <w:pgBorders>
+              <w:left w:val="double" w:sz="4" w:space="4" w:color="auto"/>
+              <w:right w:val="single" w:sz="4" w:space="4" w:color="auto"/>
+            </w:pgBorders>
+          </w:sectPr>
+        </w:body></w:document>
+      </xsl:template>
+    </xsl:stylesheet>
+  </file>
+  <file folder="word" name="footer1.xml" transform="true">
+    <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+      <xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>
+      <xsl:template match="/">
+        <w:ftr>
+          <w:tbl>
+            <w:tblPr><w:tblW w:w="9360" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:color="000000"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr>
+            <w:tblGrid><w:gridCol w:w="9360"/></w:tblGrid>
+            <w:tr><w:tc>
+              <w:tcPr><w:tcW w:w="9360" w:type="dxa"/></w:tcPr>
+              <w:p><w:pPr><w:spacing w:before="40"/></w:pPr><w:r><w:rPr><w:b/><w:i/><w:sz w:val="20"/></w:rPr>
+                <xsl:choose>
+                  <xsl:when test="discovery/@shortCaption"><w:t><xsl:value-of select="discovery/@shortCaption"/></w:t></xsl:when>
+                  <xsl:otherwise><w:t><xsl:value-of select="discovery/paragraph[@role='plaintiff'][1]"/></w:t></xsl:otherwise>
+                </xsl:choose>
+              </w:r></w:p>
+              <w:p><w:r><w:rPr><w:b/><w:i/><w:sz w:val="20"/></w:rPr><w:t>Certificate regarding Discovery</w:t></w:r></w:p>
+              <w:p><w:r><w:rPr><w:b/><w:i/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>
+                <w:fldSimple w:instr="PAGE"><w:r><w:rPr><w:b/><w:i/><w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>
+                <w:r><w:rPr><w:b/><w:i/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r>
+                <w:fldSimple w:instr="NUMPAGES"><w:r><w:rPr><w:b/><w:i/><w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>
+              </w:p>
+            </w:tc></w:tr>
+          </w:tbl>
+        </w:ftr>
+      </xsl:template>
+    </xsl:stylesheet>
+  </file>
+</root>

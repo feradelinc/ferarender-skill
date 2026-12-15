@@ -1,15 +1,37 @@
 # Discovery Settings layouts
 
-Read `assets/KIND.xsl` and `assets/KIND/DOCUMENT.xml`. Match the kind exactly.
+Read the input in `assets/KIND/DOCUMENT.xml`. For FULL layouts choose the matching starter from `assets/full/`. For paragraph stylesheets use `assets/KIND.xsl`. Match the kind and document type exactly.
 
 | Report | KIND | DOCUMENT | Distinct content |
 |---|---|---|---|
 | Interrogatories | interrogatories | outgoing, response, follow-up | Answer, oath and verification in applicable Virginia responses |
 | Requests for production | production | outgoing, response, follow-up | Optional definitions and blank prompts in outgoing FULL layouts. Preserve actual responses, objections and withholding in response documents. |
 | Requests for admission | admissions | outgoing, response, follow-up | Answer and profile-specific signature |
+| [Discovery Set certificate](#discovery-set-certificates) | certificate | certificate | Selected served documents, party types, recorded service and saved contact blocks |
 | Subpoena preparation worksheet | subpoena | outgoing, follow-up | District worksheet with recorded authority, no incoming response |
 
 An XML fixture is the ordered presentation data from Discovery, separate from the customer API JSON. The root is `discovery` with `kind` and `documentType`. Each `paragraph` has literal text, `role`, `bold` (true or false) and sometimes a string `number`, e.g. 2(a). Preserve whitespace, newlines, empty responses, repeated roles and all paragraph order. A paragraph stylesheet emits an intermediate `layout` with one `p` per paragraph plus optional fixed text. Discovery turns those into Word paragraphs and sends a literal package to Render. Do not upload the intermediate XML as a stored Render template.
+
+## Discovery Set certificates
+
+For a standalone Certificate of Discovery, Certificate Regarding Discovery or Discovery Set certificate of service, start with the [fictional dataset](../assets/certificate/certificate.xml). Its root is `<discovery kind="certificate" documentType="certificate" shortCaption="Morgan v. Ellis">`. A `certificate` paragraph in an outgoing request is part of that request and uses its original kind.
+
+The user selects one or more served Word versions from one Discovery Set, at most one per request. They must have matching recorded service dates, methods and recipients. Use the **first selected version’s saved review** for the caption, party types, serving side and contact blocks. Later edits to defaults or address books do not change it. Keep the recorded delivery facts even when counsel’s contact information differs.
+
+| Source in input order | What to render |
+| --- | --- |
+| `court` | Optional court and venue. Omit this line when absent. |
+| `plaintiff`, then `case` | One multiline caption holds both names, their configured types and the intervening `v.`. The next row holds the docket. There is no separate `defendant` row. |
+| `title`, then `parties` | Keep **Certificate of Service** as supplied. The `parties` row names the Discovery Set. |
+| First `certificate` | Certification statement before the list. |
+| One or more `request` rows | Each is a numbered served document title in selection order. Preserve the entire text once. Skip RFA/RPD labels, definitions and response prompts. |
+| Remaining `certificate` rows | Service date, method, recorded recipients, party served with its role, then an optional multiline contact block. Discovery omits the block when it duplicates the recorded recipient. |
+| `signature` rows | Serving party with its role, signature line and saved signature block or a blank printed-name line. |
+| `/discovery/@shortCaption` | Calculated footer caption, independent of who served the documents. Keep the full caption in the body. |
+
+Contact details arrive as formatted lines. Preserve names, addresses, bar numbers and contact details as supplied. Keep self-represented parties’ own details. Older records may have only a recipient or blank signer fields. Report omissions without inferring counsel, switching sides or borrowing details from another version.
+
+Under **Settings → Rendering → Discovery Set certificates**, upload the [general FULL layout](../assets/full/certificate-general.xml), the [Virginia FULL layout](../assets/full/certificate-virginia.xml) or the [paragraph stylesheet](../assets/certificate.xsl). The Virginia example adds a fixed state heading, a caption table, page borders and a running footer. Use distinct filenames when delivering the layout and its sample input. Only the layout goes into the upload control. Preview before changing any default.
 
 ## Populated outgoing RFAs
 
@@ -28,11 +50,11 @@ Attorney, firm, bar number, address, phone and email appear as text in the signa
 
 ## FULL XML uploads
 
-Use this option when Settings → Rendering explicitly accepts FULL XML. Choose the [outgoing RFA](../assets/full/admissions.xml) or [outgoing RPD](../assets/full/production.xml) starter and keep its package structure, namespaces, XSLT guard, selectors and matching internal relationships. Upload the file rooted at `root`. A file rooted at `discovery` is sample input only.
+Use this option when Settings → Rendering explicitly accepts FULL XML. Choose the [outgoing RFA](../assets/full/admissions.xml), [outgoing RPD](../assets/full/production.xml) or [certificate](../assets/full/certificate-general.xml) starter and keep its package structure, namespaces, XSLT guard, selectors and matching internal relationships. Upload the file rooted at `root`. A file rooted at `discovery` is sample input only.
 
 Discovery supports a restricted set of inline XSLT for Word. Use the example's role filters, value selectors, line splitting, conditional formatting and loops. Keep every reviewed paragraph and its text in order. The case caption may split into the example's table. Prefer fixed Word styles, page fields, widths, spacing and font names. Keep the file within 64 KiB. Avoid custom XPath, external links, includes, macros, additional parts and dynamic attribute expressions. See [Word package authoring](word-package.md).
 
-Both FULL starters are outgoing only. Choose a compatible layout for responses or follow-ups. If FULL upload is unavailable, use a paragraph stylesheet for that version or deliver the FULL package separately for a compatible service.
+The RFA and RPD starters are outgoing only. The certificate starters accept only Discovery Set certificates. Choose a compatible layout for responses or follow-ups. If FULL upload is unavailable, use a paragraph stylesheet for that version or deliver the FULL package separately for a compatible service.
 
 ## Outgoing RPD definitions and prompts
 
@@ -66,4 +88,4 @@ Optional p attributes are bold (true, false or {@bold} on dynamic rows), italic 
 </xsl:when>
 ```
 
-The firm administrator uses Settings → Rendering in versions with this section. A paragraph layout covers all documents of the chosen kind. New reviews pin the version. Request wording is separate under Settings → New requests. [Download defaults](https://help.feradel.com/feradiscovery-default-templates/).
+The firm administrator uses Settings → Rendering in versions with this section. A paragraph layout covers all documents of the chosen kind. New request reviews pin the version. Standalone certificates use the current certificate default when downloaded. Request wording is separate under Settings → New requests. [Download defaults](https://help.feradel.com/feradiscovery-default-templates/).

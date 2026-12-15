@@ -16,6 +16,8 @@ Create editable XML and XSLT templates from a description and a sample dataset. 
 | --- | --- |
 | [FULL RFA template](ferarender/assets/full/admissions.xml) | Outgoing requests for admission, with a caption table, inline XSLT, repeating requests and a running footer. Use where the destination accepts FULL XML. |
 | [FULL RPD template](ferarender/assets/full/production.xml) | Outgoing requests for production with numbered definitions and a blank **Response:** after each request. Try the [fictional inventory data](ferarender/assets/production/outgoing.xml) and review the [RPD rules](ferarender/references/discovery.md#outgoing-rpd-definitions-and-prompts). |
+| [Discovery Set certificate](ferarender/assets/full/certificate-general.xml) | General FULL layout for a Certificate of Discovery. The [sample dataset](ferarender/assets/certificate/certificate.xml) includes two served documents, both parties, their roles and counsel. A [paragraph stylesheet](ferarender/assets/certificate.xsl) is also available. |
+| [Virginia certificate](ferarender/assets/full/certificate-virginia.xml) | FULL layout with a fixed Virginia heading, caption table and running footer. See the [certificate mapping and upload instructions](ferarender/references/discovery.md#discovery-set-certificates). |
 | [RFA sample input](ferarender/assets/admissions/outgoing-set-defaults.xml) | Fictional data for the Word template. This file supplies the values. |
 | [Paragraph stylesheet](ferarender/assets/admissions.xsl) | Style the ordered paragraph rows in Discovery versions that accept XSLT. |
 

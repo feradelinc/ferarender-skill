@@ -1,6 +1,6 @@
 ---
 name: ferarender
-description: Find the data contract for a named FeraRender report, then create or revise a template from a plain-language description. Use for FeraDiscovery Settings → Rendering XSLT, XML-driven reports and FeraRender FULL Word packages with inline XSLT, caption tables, fonts and running footers. Includes outgoing RPD definitions and response prompts.
+description: Find the data contract for a named FeraRender report, then create or revise a template from a plain-language description. Use for FeraDiscovery Settings → Rendering XSLT, XML-driven reports and FeraRender FULL Word packages with inline XSLT, caption tables, fonts and running footers. Includes outgoing RPD definitions and response prompts, Discovery Set certificates of service and Certificates of Discovery.
 ---
 
 # FeraRender
@@ -18,6 +18,7 @@ Identify the target application and its supported upload formats.
 - **FeraRender FULL / DOC** supports inline `xsl:value-of` in WordprocessingML, including text inside caption table cells and a running footer. Read [Word package authoring](references/word-package.md) and choose the matching starter, such as the [outgoing RFA](assets/full/admissions.xml).
 - **Discovery Settings → Rendering** supports paragraph stylesheets (`.xsl` or `.xslt`). Where the file picker also accepts FULL `.xml`, use the [supported package format](references/discovery.md) for tables, fonts and running footers. Confirm the intended document type. If the requested design exceeds that version, deliver the valid upload and identify which details need the full Word package or the built-in pleading layout. Keep the files clearly labeled by destination.
 - **Outgoing requests for production (RPDs)** can include fixed definitions and one blank `Response:` prompt after each request. Use the [FULL RPD starter](assets/full/production.xml), [fictional input](assets/production/outgoing.xml) and [RPD rules](references/discovery.md#outgoing-rpd-definitions-and-prompts). Keep the definitions and prompts together. For a plain request set, omit both.
+- **Certificate of Discovery / Discovery Set certificate of service** uses `kind="certificate"` and `documentType="certificate"`. Start with the [certificate data](assets/certificate/certificate.xml), [FULL template](assets/full/certificate-general.xml) and [field mapping](references/discovery.md#discovery-set-certificates). Each served document already includes its number. Use the [Virginia template](assets/full/certificate-virginia.xml) only for a Virginia heading. A service section within an outgoing request stays in that request’s layout.
 
 ## Find the report format first
 
@@ -33,7 +34,7 @@ One possible RFA caption uses the surname of the plaintiff, appellant or petitio
 
 ## Repeated content
 
-Use an explicit `xsl:for-each` for every repeating collection in a FULL template. For outgoing RFAs and RPDs, iterate over the request rows, pair each with its supplied label and preserve the original number, including subparts. See [the complete loop](references/word-package.md). In a paragraph stylesheet, keep the starter's single loop over all rows. Never hard-code a request count, use position as the supplied number or output the same label twice.
+Use an explicit `xsl:for-each` for every repeating collection in a FULL template. For outgoing RFAs and RPDs, iterate over the request rows, pair each with its supplied label and preserve the original number, including subparts. See [the complete loop](references/word-package.md#loop-over-the-requests). For a standalone certificate, use the [ordered certificate loop](references/word-package.md#certificate-loops) without a separate `requestLabel`. In a paragraph stylesheet, keep the starter's single loop over all rows. Never hard-code a request count, use position as the supplied number or output the same label twice.
 
 ## Build and check
 

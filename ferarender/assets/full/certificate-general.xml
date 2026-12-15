@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root version="1">
+  <file name="[Content_Types].xml" transform="false">
+    <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+      <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+      <Default Extension="xml" ContentType="application/xml"/>
+      <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+      <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+    </Types>
+  </file>
+  <file name=".rels" transform="false" folder="_rels">
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+    </Relationships>
+  </file>
+  <file name="document.xml.rels" transform="false" folder="word/_rels">
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+    </Relationships>
+  </file>
+  <file name="styles.xml" transform="false" folder="word">
+    <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+
+      <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+        <w:name w:val="Normal"/>
+        <w:pPr><w:spacing w:after="0" w:line="280" w:lineRule="auto"/></w:pPr>
+        <w:rPr>
+          <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+          <w:sz w:val="24"/>
+        </w:rPr>
+      </w:style>
+    </w:styles>
+  </file>
+  <file folder="word" name="document.xml" transform="true">
+    <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+      <xsl:output method="xml" omit-xml-declaration="yes" indent="no"/>
+      <xsl:template match="/">
+        <xsl:if test="not(discovery[@kind='certificate' and @documentType='certificate'])">
+          <xsl:message terminate="yes">Expected a Discovery Set certificate dataset.</xsl:message>
+        </xsl:if>
+        <w:document><w:body>
+          <xsl:for-each select="discovery/paragraph">
+            <w:p>
+              <w:pPr>
+                <xsl:if test="starts-with(.,'Party served:') or @role='signature' and (@bold='true' or starts-with(.,'Signature:'))"><w:keepNext/></xsl:if>
+                <w:keepLines/>
+                <xsl:choose>
+                  <xsl:when test="@role='title'"><w:keepNext/><w:spacing w:before="240" w:after="240"/><w:jc w:val="center"/></xsl:when>
+                  <xsl:when test="@role='court' or @role='plaintiff' or @role='case'"><w:keepNext/><w:spacing w:after="90"/><w:jc w:val="center"/></xsl:when>
+                  <xsl:when test="@role='signature' and starts-with(.,'Signature:')"><w:spacing w:before="900" w:after="40"/></xsl:when>
+                  <xsl:when test="@role='signature' and @bold='true'"><w:spacing w:before="180" w:after="0"/></xsl:when>
+                  <xsl:otherwise><w:spacing w:after="120"/></xsl:otherwise>
+                </xsl:choose>
+              </w:pPr>
+              <w:r>
+                <w:rPr>
+                  <xsl:if test="@bold='true'"><w:b/></xsl:if>
+                  <xsl:if test="@role='title'"><w:sz w:val="30"/></xsl:if>
+                </w:rPr>
+                <xsl:for-each select="tokenize(string(.), '&#10;')">
+                  <xsl:if test="position() gt 1"><w:br/></xsl:if>
+                  <w:t xml:space="preserve"><xsl:value-of select="."/></w:t>
+                </xsl:for-each>
+              </w:r>
+            </w:p>
+          </xsl:for-each>
+          <w:sectPr>
+            <w:pgSz w:w="12240" w:h="15840"/>
+            <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+          </w:sectPr>
+        </w:body></w:document>
+      </xsl:template>
+    </xsl:stylesheet>
+  </file>
+</root>

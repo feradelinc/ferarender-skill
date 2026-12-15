@@ -1,0 +1,32 @@
+<discovery kind="certificate" documentType="certificate" shortCaption="Morgan v. Ellis">
+  <paragraph role="court" bold="true">Circuit Court of Example County</paragraph>
+  <paragraph role="plaintiff" bold="true">Avery Morgan, Petitioner
+v.
+Blair Ellis, Respondent</paragraph>
+  <paragraph role="case" bold="false">Case No. CL-2026-0142</paragraph>
+  <paragraph role="title" bold="true">Certificate of Service</paragraph>
+  <paragraph role="parties" bold="false">Discovery Set: First discovery requests</paragraph>
+  <paragraph role="certificate" bold="false">I certify that the following documents were served as stated below.</paragraph>
+  <paragraph role="request" bold="false">1. Respondent’s First Request for Production of Documents</paragraph>
+  <paragraph role="request" bold="false">2. Respondent’s First Interrogatories to Petitioner</paragraph>
+  <paragraph role="certificate" bold="false">Service date: November 21, 2026</paragraph>
+  <paragraph role="certificate" bold="false">Service method: Email</paragraph>
+  <paragraph role="certificate" bold="false">Recipients: t.chen@example.com</paragraph>
+  <paragraph role="certificate" bold="true">Party served: Avery Morgan, Petitioner</paragraph>
+  <paragraph role="certificate" bold="false">Taylor Chen, Esq.
+Chen &amp; Brooks, PLLC
+100 Example Street, Suite 200
+Richmond, VA 23219
+(804) 555-0142
+t.chen@example.com
+Counsel for Petitioner</paragraph>
+  <paragraph role="signature" bold="true">Serving party: Blair Ellis, Respondent</paragraph>
+  <paragraph role="signature" bold="false">Signature: ________________________________________</paragraph>
+  <paragraph role="signature" bold="false">Jordan Reed, Esq. (VSB No. 00011)
+Reed Law Group
+120 Example Street
+Fairfax, VA 22030
+(703) 555-0144
+j.reed@example.com
+Counsel for Respondent</paragraph>
+</discovery>
