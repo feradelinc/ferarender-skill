@@ -14,6 +14,10 @@ Read the input in `assets/KIND/DOCUMENT.xml`. For FULL layouts choose the matchi
 
 An XML fixture is the ordered presentation data from Discovery, separate from the customer API JSON. The root is `discovery` with `kind` and `documentType`. Each `paragraph` has literal text, `role`, `bold` (true or false) and sometimes a string `number`, e.g. 2(a). Preserve whitespace, newlines, empty responses, repeated roles and all paragraph order. A paragraph stylesheet emits an intermediate `layout` with one `p` per paragraph plus optional fixed text. Discovery turns those into Word paragraphs and sends a literal package to Render. Do not upload the intermediate XML as a stored Render template.
 
+## Request datasets
+
+Use the calculated `/discovery/@shortCaption` for a running footer when supplied. Keep the full caption in the body. In [the structured response sample](../assets/interrogatories/response-structured.xml), match each `/discovery/answerTables/table` to its response by `@number`. The first row holds the headings. Preserve the exact response paragraph once, directly in the document body, for Discovery to substitute a Word table. Inside a table cell it retains the labeled text. A Parts answer groups related values as text.
+
 ## Discovery Set certificates
 
 For a standalone Certificate of Discovery, Certificate Regarding Discovery or Discovery Set certificate of service, start with the [fictional dataset](../assets/certificate/certificate.xml). Its root is `<discovery kind="certificate" documentType="certificate" shortCaption="Morgan v. Ellis">`. A `certificate` paragraph in an outgoing request is part of that request and uses its original kind.

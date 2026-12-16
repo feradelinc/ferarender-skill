@@ -1,0 +1,41 @@
+<discovery kind="interrogatories" documentType="response" shortCaption="Example v. Example">
+  <paragraph role="draft" bold="true">DRAFT FOR COUNSEL REVIEW</paragraph>
+  <paragraph role="court" bold="false">Example County</paragraph>
+  <paragraph role="plaintiff" bold="false">Avery Example, Plaintiff</paragraph>
+  <paragraph role="case" bold="false">v.                                          Case No. EX-100</paragraph>
+  <paragraph role="defendant" bold="false">Brook Example, Defendant</paragraph>
+  <paragraph role="title" bold="true">Answers and Objections to Interrogatories</paragraph>
+  <paragraph role="parties" bold="false">Brook Example · Business interests</paragraph>
+  <paragraph role="requestLabel" bold="true" number="5">Interrogatory No. 5</paragraph>
+  <paragraph role="request" bold="false" number="5">Provide the following information for each privately held business you own.</paragraph>
+  <paragraph role="answerLabel" bold="true" number="5">Answer:</paragraph>
+  <paragraph role="response" bold="false" number="5">1) Name of Entity or Sole Proprietorship and Entity Form: Juniper Studio LLC
+Owner(s)/Member(s) &amp; % Owned: A. Morgan, 100%
+Amount Invested: $12,000
+Formation Date: Mar 4, 2023
+Current Value: $19,500
+
+2) Name of Entity or Sole Proprietorship and Entity Form: Cedar Print Co., Inc.
+Owner(s)/Member(s) &amp; % Owned: B. Ellis, 60% / A. Morgan, 40%
+Amount Invested: $8,500
+Formation Date: Jun 9, 2024
+Current Value: $14,200</paragraph>
+  <paragraph role="requestLabel" bold="true" number="6">Interrogatory No. 6</paragraph>
+  <paragraph role="request" bold="false" number="6">Identify the principal office of each business.</paragraph>
+  <paragraph role="answerLabel" bold="true" number="6">Answer:</paragraph>
+  <paragraph role="response" bold="false" number="6">1) Entity: Juniper Studio LLC
+Principal office: Example City
+
+2) Entity: Cedar Print Co., Inc.
+Principal office: Sample Town</paragraph>
+  <paragraph role="requestLabel" bold="true" number="7">Interrogatory No. 7</paragraph>
+  <paragraph role="request" bold="false" number="7">Identify any other businesses in which you hold an interest.
+Name of Entity or Sole Proprietorship and Entity Form; Owner(s)/Member(s) &amp; % Owned; Amount Invested; Formation Date; Current Value</paragraph>
+  <paragraph role="answerLabel" bold="true" number="7">Answer:</paragraph>
+  <paragraph role="response" bold="false" number="7">No responsive information to provide</paragraph>
+  <paragraph role="signature" bold="false">Counsel signature and contact details: __________________________________</paragraph>
+  <paragraph role="certificate" bold="false">Certificate of service</paragraph>
+  <paragraph role="certificate" bold="false">Service date, authorized method, recipient and address: __________________________________</paragraph>
+  <paragraph role="signature" bold="false">Signature: __________________________________</paragraph>
+  <answerTables><table number="5"><row><cell>Name of Entity or Sole Proprietorship and Entity Form</cell><cell>Owner(s)/Member(s) &amp; % Owned</cell><cell>Amount Invested</cell><cell>Formation Date</cell><cell>Current Value</cell></row><row><cell>Juniper Studio LLC</cell><cell>A. Morgan, 100%</cell><cell>$12,000</cell><cell>Mar 4, 2023</cell><cell>$19,500</cell></row><row><cell>Cedar Print Co., Inc.</cell><cell>B. Ellis, 60% / A. Morgan, 40%</cell><cell>$8,500</cell><cell>Jun 9, 2024</cell><cell>$14,200</cell></row></table></answerTables>
+</discovery>
