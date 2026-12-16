@@ -1,11 +1,15 @@
 ---
 name: ferarender
-description: Find the data contract for a named FeraRender report, then create or revise a template from a plain-language description. Use for FeraDiscovery Settings → Rendering XSLT, XML-driven reports and FeraRender FULL Word packages with inline XSLT, caption tables, fonts and running footers. Includes outgoing RPD definitions and response prompts, Discovery Set certificates of service and Certificates of Discovery.
+description: Use for FeraDiscovery (FD) dataset and template changes, including Help and download updates. Find the data contract for a named FeraRender report, then create or revise a template from a plain-language description. Use for FeraDiscovery Settings → Rendering XSLT, XML-driven reports and FeraRender FULL Word packages with inline XSLT, caption tables, fonts and running footers. Includes outgoing RPD definitions and response prompts, Discovery Set certificates of service and Certificates of Discovery.
 ---
 
 # FeraRender
 
 Identify the product, report, desired output and requested changes from the user's description. Resolve ambiguity that would change the data or template format. Ask only for missing essentials. Use fictional examples. Keep real client data, credentials and documents out of remote lookups.
+
+## Discovery product changes
+
+Whenever you add or change a FeraDiscovery dataset or template, follow the [Help and downloads checklist](references/discovery-release.md) from the start. Update the affected Help articles, examples and every applicable download in the same task. Check the contents of shared ZIPs and the public skill release. Verify the published pages and downloads before reporting completion. Keep private firm and matter layouts out of public releases.
 
 ## Access and privacy
 
@@ -41,5 +45,7 @@ Use an explicit `xsl:for-each` for every repeating collection in a FULL template
 Edit a copy of the starter. Check XML structure, namespaces, selectors and document scope using the relevant mapping. For Discovery use Settings → Rendering on a compatible release for hosted validation and preview when authorized. Distinguish the approximate content preview from an actual Word render.
 
 For a FULL package or another report use the exact format required by its renderer. Consult [Create or Update a Template](https://help.feradel.com/create-or-update-a-template/) and [XSLT Authoring Fundamentals](https://help.feradel.com/xslt-authoring-fundamentals/) as applicable. Check zero, one and multiple items, subparts, missing optional fields, multiline blocks and XML escaping. Verify each label and item occurs once in order. In an authorized hosted render, inspect the resulting Word file for pagination, caption, signature and service details. Report only checks actually performed. Avoid external resources, extension functions and executable content.
+
+For Discovery product changes, include the Help links, affected archives, publication status and verification results in the handoff. Identify any pending updates explicitly.
 
 Deliver the editable template, a synthetic sample and a concise account of checks, source and unsupported requests. Explain where the user can preview it. Creating a file does not authorize a billable render, upload, publication or change of firm defaults.

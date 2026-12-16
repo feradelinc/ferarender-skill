@@ -1,5 +1,7 @@
 # Discovery Settings layouts
 
+For shared dataset or template changes, use the [Help and downloads checklist](discovery-release.md) to update every affected copy and verify the release.
+
 Read the input in `assets/KIND/DOCUMENT.xml`. For FULL layouts choose the matching starter from `assets/full/`. For paragraph stylesheets use `assets/KIND.xsl`. Match the kind and document type exactly.
 
 | Report | KIND | DOCUMENT | Distinct content |

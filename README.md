@@ -24,3 +24,7 @@ Create editable XML and XSLT templates from a description and a sample dataset. 
 See [the data guide](ferarender/references/discovery.md) and [Word package examples](ferarender/references/word-package.md). The samples demonstrate formatting and use fictional content. Replace them with reviewed wording for your own documents.
 
 The download contains instructions, agent metadata, reference material and template examples. Feradel hosts the API, compiler and rendering engine. The download grants no service access. Keep confidential documents, case details and credentials out of public issues and contributions.
+
+## Maintaining Discovery templates
+
+When a shared dataset or template changes, follow the [Help and downloads checklist](ferarender/references/discovery-release.md). It covers the Help articles, shared files in the Discovery ZIPs, the public skill release and verification of the published downloads.
