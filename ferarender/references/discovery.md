@@ -18,6 +18,8 @@ An XML fixture is the ordered presentation data from Discovery, separate from th
 
 Use the calculated `/discovery/@shortCaption` for a running footer when supplied. Keep the full caption in the body. In [the structured response sample](../assets/interrogatories/response-structured.xml), match each `/discovery/answerTables/table` to its response by `@number`. The first row holds the headings. Preserve the exact response paragraph once, directly in the document body, for Discovery to substitute a Word table. Inside a table cell it retains the labeled text. A Parts answer groups related values as text.
 
+Structured answers can include optional Additional comments. A Word table shows the comment in a separate response paragraph immediately after the table. That paragraph shares the original request number. In the XML for question 5, the readable fallback text in the table-bearing response also includes the comment. Preserve both reviewed response paragraphs in order for Discovery to substitute the table and display the comment once. For question 6 (Parts) and question 7 (no responsive information), the comment is part of the single response paragraph.
+
 ## Discovery Set certificates
 
 For a standalone Certificate of Discovery, Certificate Regarding Discovery or Discovery Set certificate of service, start with the [fictional dataset](../assets/certificate/certificate.xml). Its root is `<discovery kind="certificate" documentType="certificate" shortCaption="Morgan v. Ellis">`. A `certificate` paragraph in an outgoing request is part of that request and uses its original kind.
