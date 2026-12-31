@@ -20,6 +20,8 @@ Use the calculated `/discovery/@shortCaption` for a running footer when supplied
 
 Structured answers can include optional Additional comments. A Word table shows the comment in a separate response paragraph immediately after the table. That paragraph shares the original request number. In the XML for question 5, the readable fallback text in the table-bearing response also includes the comment. Preserve both reviewed response paragraphs in order for Discovery to substitute the table and display the comment once. For question 6 (Parts) and question 7 (no responsive information), the comment is part of the single response paragraph.
 
+An attorney can mark a blank or partial answer as resolved. The XML keeps the original request number and response paragraph. A resolved partial Table answer is exported as labeled text with unfilled values left blank, as in question 8. A blank resolved answer retains its empty response paragraph and answer label, as in question 9. Preserve both in order. Discovery records the resolution during review. There is no resolution flag in the rendering XML.
+
 ## Discovery Set certificates
 
 For a standalone Certificate of Discovery, Certificate Regarding Discovery or Discovery Set certificate of service, start with the [fictional dataset](../assets/certificate/certificate.xml). Its root is `<discovery kind="certificate" documentType="certificate" shortCaption="Morgan v. Ellis">`. A `certificate` paragraph in an outgoing request is part of that request and uses its original kind.
