@@ -14,6 +14,26 @@ Read the input in `assets/KIND/DOCUMENT.xml`. For FULL layouts choose the matchi
 
 An XML fixture is the ordered presentation data from Discovery, separate from the customer API JSON. The root is `discovery` with `kind` and `documentType`. Each `paragraph` has literal text, `role`, `bold` (true or false) and sometimes a string `number`, e.g. 2(a). Preserve whitespace, newlines, empty responses, repeated roles and all paragraph order. A paragraph stylesheet emits an intermediate `layout` with one `p` per paragraph plus optional fixed text. Discovery turns those into Word paragraphs and sends a literal package to Render. Do not upload the intermediate XML as a stored Render template.
 
+## Answer and response templates
+
+For completed answers, use the FULL starter for the matching kind and set `documentType="response"`. An outgoing request with a blank prompt uses a different dataset.
+
+| Request | FULL starter | Fictional input |
+|---|---|---|
+| Interrogatories | [Answers and objections](../assets/full/interrogatories-answers-v1.xml) | [Standard](../assets/interrogatories/response.xml) or [structured](../assets/interrogatories/response-structured.xml) |
+| Requests for admission (RFAs) | [Answers and objections](../assets/full/admissions-answers-v1.xml) | [Admissions](../assets/admissions/response.xml) |
+| Requests for production (RPDs) | [Responses and objections](../assets/full/production-answers-v1.xml) | [Production](../assets/production/response.xml) |
+
+Iterate over the supplied paragraphs in order. Keep each request label, subpart, request text, answer label, response, and any objection. Preserve multiline text and repeated response rows. Keep the production withholding statement with its objection. Use the supplied signature, verification, service and internal rows. Never add a missing answer or infer an admission.
+
+Preview with the matching response example. For structured interrogatories, leave each response in a top-level Word paragraph so Discovery can insert its verified table. Check the result with both examples.
+
+## Choosing a layout in Discovery
+
+Under Settings → Rendering, choose Set as default and select the document type. Outgoing requests, responses and follow-ups have independent defaults. A staff member can override a layout for one draft before approval.
+
+For server integrations, GET `/api/v1/discovery/customer/layouts` lists the available layout IDs, revisions, document types and defaults. When creating a set, pass the matching selection, for example `"layouts":{"response":{"id":"production-answers-v1","revision":0}}` for a production response. Omit unselected types. Refresh the catalog if a revision is stale. See the [customer API guide](https://help.feradel.com/feradiscovery-api/).
+
 ## Request datasets
 
 Use the calculated `/discovery/@shortCaption` for a running footer when supplied. Keep the full caption in the body. In [the structured response sample](../assets/interrogatories/response-structured.xml), match each `/discovery/answerTables/table` to its response by `@number`. The first row holds the headings. Preserve the exact response paragraph once, directly in the document body, for Discovery to substitute a Word table. Inside a table cell it retains the labeled text. A Parts answer groups related values as text.
