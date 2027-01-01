@@ -42,6 +42,12 @@ Structured answers can include optional Additional comments. A Word table shows 
 
 An attorney can mark a blank or partial answer as resolved. The XML keeps the original request number and response paragraph. A resolved partial Table answer is exported as labeled text with unfilled values left blank, as in question 8. A blank resolved answer retains its empty response paragraph and answer label, as in question 9. Preserve both in order. Discovery records the resolution during review. There is no resolution flag in the rendering XML.
 
+## Interrogatory response recipients
+
+Newly approved interrogatory answers can include one optional plain-text element at `/discovery/serviceRecipient`. Each newline separates two lines of the certificate recipient block. Approval captures the opposite caption party's saved contact from the linked Discovery Set in the same case. Both names must match unambiguously. The saved serving direction does not control who receives the response. The recipient includes the lawyer, bar number, capacity, firm, address, locality, telephone and email when available. Self-represented recipients use their own names and contact information. A missing lawyer on a represented side or a conflicting party assignment leaves the element absent. Reapprove after correcting contacts. No service date or method is inferred.
+
+For a closing that uses that field, set `fdResponseClosing` to `separate-oath-v2`. Declare `<xsl:variable name="fdServiceRecipient" select="string(discovery/serviceRecipient)"/>` in the document stylesheet. When populated, emit its exact lines in one paragraph using `tokenize($fdServiceRecipient, '&#10;')` with a Word break between lines. Otherwise use the original `fdRecipient` fallback. The standard interrogatory response sample includes fictional counsel. The structured preview tests missing contact data. The v1 closing and existing approved revisions keep their original behavior.
+
 ## Discovery Set certificates
 
 For a standalone Certificate of Discovery, Certificate Regarding Discovery or Discovery Set certificate of service, start with the [fictional dataset](../assets/certificate/certificate.xml). Its root is `<discovery kind="certificate" documentType="certificate" shortCaption="Morgan v. Ellis">`. A `certificate` paragraph in an outgoing request is part of that request and uses its original kind.
